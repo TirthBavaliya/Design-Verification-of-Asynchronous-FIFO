@@ -190,8 +190,9 @@ The asynchronous FIFO was simulated using a SystemVerilog testbench. The EPWave 
 ### Simulation Waveform
 
 <p align="center">
-  <img src="./images/async_fifo_waveform.png" width="100%" alt="Asynchronous FIFO Simulation Waveform"/>
+  <img src="./images/Async%20FIFO.jpeg" width="100%" alt="Asynchronous FIFO Simulation Waveform"/>
 </p>
+
 
 ### Signals Observed
 
