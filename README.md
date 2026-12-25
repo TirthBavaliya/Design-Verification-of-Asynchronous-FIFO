@@ -183,6 +183,27 @@ Generator
 
 ---
 
+## Simulation Results
+
+The asynchronous FIFO was simulated using a SystemVerilog testbench. The EPWave waveform below shows the read and write operations, pointer updates, FIFO status signals, and data transfer.
+
+### Simulation Waveform
+
+<p align="center">
+  <img src="./images/async_fifo_waveform.png" width="100%" alt="Asynchronous FIFO Simulation Waveform"/>
+</p>
+
+### Signals Observed
+
+- `wclk` and `rclk` – Independent write and read clocks.
+- `wdata` and `rdata` – Input and output data.
+- `waddr` and `raddr` – Write and read addresses.
+- `wptr_gray` and `rptr_gray` – Gray-coded pointers.
+- `wfull` – FIFO full status.
+- `rempty` – FIFO empty status.
+- `winc` and `rinc` – Write and read control signals.
+
+
 ## Testcases Implemented
 
 | Testcase | Description |
