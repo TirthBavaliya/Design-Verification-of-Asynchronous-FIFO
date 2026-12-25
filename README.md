@@ -89,37 +89,44 @@ Design-Verification-of-Asynchronous-FIFO
 
 ## RTL Architecture
 
-The RTL implementation consists of the following modules:
+The Asynchronous FIFO consists of five main functional blocks:
 
-### design.sv
+1. FIFO Memory
+2. Write Pointer and Full Logic
+3. Read Pointer and Empty Logic
+4. Read-to-Write Synchronizer
+5. Write-to-Read Synchronizer
 
-Top-level module integrating all FIFO components.
+### Architecture Diagram
 
-### synchroniser.v
+```mermaid
+flowchart TB
+    subgraph W["Write Clock Domain"]
+        WP["Write Pointer & Full Logic"]
+        SW["Read-to-Write Synchronizer"]
+    end
 
-Implements a two-stage synchronizer to safely transfer Gray-coded pointers between asynchronous clock domains.
+    subgraph M["FIFO Storage"]
+        MEM["FIFO Memory<br/>8 locations × 8 bits"]
+    end
 
-### wptr_full.v
+    subgraph R["Read Clock Domain"]
+        RP["Read Pointer & Empty Logic"]
+        SR["Write-to-Read Synchronizer"]
+    end
 
-Responsible for:
+    WP -->|"Write Address"| MEM
+    MEM -->|"Read Data"| RDATA["rdata"]
 
-- Write Pointer Generation
-- Binary-to-Gray Conversion
-- Full Flag Detection
+    WP -->|"Write Pointer (Gray)"| SR
+    SR -->|"Synchronized Write Pointer"| RP
 
-### rptr_empty.v
+    RP -->|"Read Pointer (Gray)"| SW
+    SW -->|"Synchronized Read Pointer"| WP
 
-Responsible for:
-
-- Read Pointer Generation
-- Binary-to-Gray Conversion
-- Empty Flag Detection
-
-### top_asynch_fifo.sv
-
-Implements FIFO Memory Storage and connects all RTL blocks.
-
----
+    RP -->|"Read Address"| MEM
+    WP -->|"wfull"| FULL["FIFO Full"]
+    RP -->|"rempty"| EMPTY["FIFO Empty"]
 
 ## Verification Environment
 
