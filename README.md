@@ -101,32 +101,37 @@ The Asynchronous FIFO consists of five main functional blocks:
 
 ```mermaid
 flowchart TB
-    subgraph W["Write Clock Domain"]
-        WP["Write Pointer & Full Logic"]
-        SW["Read-to-Write Synchronizer"]
-    end
+    WCLK["Write Clock Domain"]
+    RCLK["Read Clock Domain"]
 
-    subgraph M["FIFO Storage"]
-        MEM["FIFO Memory<br/>8 locations × 8 bits"]
-    end
+    WP["Write Pointer and Full Logic"]
+    RP["Read Pointer and Empty Logic"]
 
-    subgraph R["Read Clock Domain"]
-        RP["Read Pointer & Empty Logic"]
-        SR["Write-to-Read Synchronizer"]
-    end
+    MEM["FIFO Memory<br/>8 Locations x 8 Bits"]
+
+    SYNC1["Read-to-Write Synchronizer"]
+    SYNC2["Write-to-Read Synchronizer"]
+
+    WCLK --> WP
+    RCLK --> RP
 
     WP -->|"Write Address"| MEM
-    MEM -->|"Read Data"| RDATA["rdata"]
-
-    WP -->|"Write Pointer (Gray)"| SR
-    SR -->|"Synchronized Write Pointer"| RP
-
-    RP -->|"Read Pointer (Gray)"| SW
-    SW -->|"Synchronized Read Pointer"| WP
-
     RP -->|"Read Address"| MEM
+
+    WP -->|"Write Enable and Data"| MEM
+    MEM -->|"Read Data"| RP
+
+    RP -->|"Read Pointer in Gray Code"| SYNC1
+    SYNC1 -->|"Synchronized Read Pointer"| WP
+
+    WP -->|"Write Pointer in Gray Code"| SYNC2
+    SYNC2 -->|"Synchronized Write Pointer"| RP
+
     WP -->|"wfull"| FULL["FIFO Full"]
     RP -->|"rempty"| EMPTY["FIFO Empty"]
+```
+
+
 
 ## Verification Environment
 
