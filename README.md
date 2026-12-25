@@ -207,19 +207,30 @@ The asynchronous FIFO was simulated using a SystemVerilog testbench. The EPWave 
 
 ## Testcases Implemented
 
-| Testcase | Description |
-|----------|-------------|
-| Write Only | Continuous write operations |
-| Read Only | Continuous read operations |
-| Write Read | Simultaneous read/write |
-| Write Single | Single write transaction |
-| Write Full | Verify FIFO full condition |
-| Read Empty | Verify FIFO empty condition |
-| Pointer Wrap Around | Pointer rollover verification |
-| FIFO Reset | Reset functionality verification |
-| Random Test | Randomized transactions |
-| Alternate Write Read | Alternate write/read sequence |
-| Write Faster Than Read | Different clock rate verification |
+The following directed and random testcases are used to verify different operating conditions of the Asynchronous FIFO.
+
+| No. | Testcase | Purpose |
+|---|---|---|
+| 1 | `write_only.sv` | Verifies FIFO write operations without reading. |
+| 2 | `read_only.sv` | Verifies read behavior when no new data is written. |
+| 3 | `write_read.sv` | Verifies normal write and read operations. |
+| 4 | `write_single.sv` | Verifies writing a single data item. |
+| 5 | `write_full.sv` | Verifies FIFO behavior when it becomes full. |
+| 6 | `read_empty.sv` | Verifies FIFO behavior when it is empty. |
+| 7 | `pointer_wrap_around.sv` | Verifies pointer wrap-around behavior. |
+| 8 | `fifo_reset.sv` | Verifies FIFO reset behavior. |
+| 9 | `test_random.sv` | Verifies FIFO using random transactions. |
+| 10 | `alternate_write_read.sv` | Verifies alternating write and read operations. |
+| 11 | `write_faster_than_read.sv` | Verifies operation when writing is faster than reading. |
+
+### Verification Checks
+
+- FIFO full and empty status checking.
+- Read and write pointer behavior.
+- Data transfer verification.
+- Reset behavior.
+- Pointer wrap-around.
+- Random transaction testing.
 
 ---
 
@@ -248,6 +259,17 @@ The asynchronous FIFO was simulated using a SystemVerilog testbench. The EPWave 
 
 ---
 
+## Project Highlights
+
+- Designed an 8-bit wide, 8-depth Asynchronous FIFO.
+- Used independent write and read clock domains.
+- Implemented Gray-code pointer logic.
+- Used two-stage synchronizers for clock-domain crossing.
+- Developed a SystemVerilog layered testbench.
+- Implemented directed and random test scenarios.
+- Used SystemVerilog assertions to check FIFO operating conditions.
+- Verified FIFO full, empty, reset, and pointer wrap-around behavior.
+
 ## Applications
 
 Asynchronous FIFOs are widely used in:
@@ -267,12 +289,14 @@ Asynchronous FIFOs are widely used in:
 
 ## Future Improvements
 
-- Functional Coverage
-- Assertions (SVA)
-- Constrained Random Verification
-- Code Coverage Analysis
-- UVM-Based Verification Environment
-- Regression Automation
+
+## Future Improvements
+
+- Add functional coverage to measure verification completeness.
+- Develop additional corner-case test scenarios.
+- Improve scoreboard-based data checking.
+- Add more SystemVerilog assertions for FIFO protocol checking.
+- Explore UVM-based verification of the Asynchronous FIFO.
 
 ---
 
