@@ -15,13 +15,22 @@ A self-checking verification environment has been developed using SystemVerilog 
 | FIFO Type | Asynchronous FIFO |
 | Data Width | 8 bits |
 | FIFO Depth | 8 locations |
+| Total Storage Capacity | 64 bits (8 bytes) |
 | Address Width | 3 bits |
 | Pointer Width | 4 bits |
-| Write Clock | Independent clock |
-| Read Clock | Independent clock |
-| Reset | Active-low, separate write/read reset |
+| Write Clock | Independent, 100 MHz |
+| Write Clock Period | 10 ns |
+| Read Clock | Independent, 33.33 MHz |
+| Read Clock Period | 30 ns |
+| Clock Ratio | 3:1 (Write : Read) |
+| Write Reset | Active-low (`wrst_n`) |
+| Read Reset | Active-low (`rrst_n`) |
+| Reset Release | Write: 20 ns, Read: 27 ns |
 | Pointer Encoding | Gray Code |
 | Synchronization | Two-stage synchronizer |
+| Verification | SystemVerilog layered testbench |
+
+---
 
 ## Project Features
 
