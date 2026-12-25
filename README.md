@@ -289,9 +289,6 @@ Asynchronous FIFOs are widely used in:
 
 ## Future Improvements
 
-
-## Future Improvements
-
 - Add functional coverage to measure verification completeness.
 - Develop additional corner-case test scenarios.
 - Improve scoreboard-based data checking.
