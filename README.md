@@ -8,6 +8,21 @@ A self-checking verification environment has been developed using SystemVerilog 
 
 ---
 
+## FIFO Specifications
+
+| Parameter | Value |
+|---|---|
+| FIFO Type | Asynchronous FIFO |
+| Data Width | 8 bits |
+| FIFO Depth | 8 locations |
+| Address Width | 3 bits |
+| Pointer Width | 4 bits |
+| Write Clock | Independent clock |
+| Read Clock | Independent clock |
+| Reset | Active-low, separate write/read reset |
+| Pointer Encoding | Gray Code |
+| Synchronization | Two-stage synchronizer |
+
 ## Project Features
 
 - RTL implementation of Asynchronous FIFO
